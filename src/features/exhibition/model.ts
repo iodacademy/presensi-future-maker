@@ -108,6 +108,26 @@ export function safeExternalUrl(u: string): string | null {
   }
 }
 
+export interface BestItem { src: string; tag: '' | 'Konten' | 'Proposal' }
+
+/**
+ * Urutan media satu karya terbaik di beranda. Capstone SMM menampilkan kontennya dulu
+ * (sorotan yang berasal dari karya feed/reels lain), baru sampul dan slide proposalnya
+ * (sorotan yang tersimpan di folder capstone itu sendiri). Jurusan lain: sampul lalu sorotan.
+ *
+ * Media order for one best work on the homepage. SMM capstones show their content first
+ * (highlights taken from other feed/reels works), then the cover and proposal slides
+ * (highlights stored in the capstone's own folder). Other tracks: cover, then highlights.
+ */
+export function bestMedia(c: { id: string; track: TrackKey; cover: string; showcase: string[] }): BestItem[] {
+  if (c.track !== 'smm') return [c.cover, ...c.showcase].filter(Boolean).map((src) => ({ src, tag: '' }));
+  const own = (u: string) => u.includes(`karya%2F${c.id}%2F`);
+  return [
+    ...c.showcase.filter((u) => !own(u)).map((src) => ({ src, tag: 'Konten' as const })),
+    ...[c.cover, ...c.showcase.filter(own)].filter(Boolean).map((src) => ({ src, tag: 'Proposal' as const })),
+  ];
+}
+
 /**
  * Data kartu karya dari kartu galeri; dipakai galeri, profil, dan karya serupa.
  *
