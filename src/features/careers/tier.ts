@@ -39,7 +39,9 @@ export const projectsOngoing = (apps: CareerApp[]): number => apps.filter(ongoin
  * A participant who accepts a Project Based offer moves to the Project Based track for good. On that
  * track, unfinished projects also use up the quota.
  */
-export function careerStanding(placement: string | null, spa: number | null, apps: CareerApp[], tier: Tier = tierOf(spa), placedAt: PlacedAt | null = null): CareerStanding {
+// extra: kuota lamaran tambahan yang diberikan admin per peserta, di atas kuota tier
+// extra: additional application quota an admin grants per participant, on top of the tier quota
+export function careerStanding(placement: string | null, spa: number | null, apps: CareerApp[], tier: Tier = tierOf(spa), placedAt: PlacedAt | null = null, extra = 0): CareerStanding {
   // Penempatan mitra mengikuti aturan tawaran yang diterima: Full Internship mengunci, Project Based
   // menjadi satu proyek berjalan yang memakai jatah, sehingga peserta masih boleh melamar proyek lain.
   // A partner placement follows the accepted-offer rules: Full Internship locks, Project Based counts as
@@ -51,7 +53,7 @@ export function careerStanding(placement: string | null, spa: number | null, app
   const running = apps.filter((a) => isOpenApplication(a.status)).length;
   return {
     track, tier, locked, placedAt,
-    quota: TIER_RULES[tier][track ?? 'full'].quota,
+    quota: TIER_RULES[tier][track ?? 'full'].quota + extra,
     used: running + (track === 'project' ? projectsOngoing(apps) + (placedProject ? 1 : 0) : 0),
   };
 }

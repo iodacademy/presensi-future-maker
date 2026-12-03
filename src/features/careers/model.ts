@@ -341,6 +341,8 @@ export interface InternshipPlacement {
 }
 export type PlacedAt = Pick<InternshipPlacement, 'partnerName' | 'position'> & { scheme?: Scheme };
 export const PLACEMENT_COLLECTION = 'internshipPlacements';
+/** Satu dokumen per peserta: { extra: number, reason, updatedAt }, kuota lamaran tambahan dari admin / One doc per participant: extra application quota granted by an admin */
+export const QUOTA_EXTRA_COLLECTION = 'applicationQuotaExtras';
 
 export function isOpenToStudents(job: Pick<Job, 'status' | 'opensAt' | 'closesAt'>, now: Date): boolean {
   return jobState(job, now) === 'aktif';

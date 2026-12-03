@@ -23,6 +23,12 @@ describe('kuota dan jalur peserta', () => {
     expect(careerStanding('full', 70, apps)).toMatchObject({ quota: 2, used: 2 });
   });
 
+  it('kuota tambahan dari admin ditambahkan di atas kuota tier', () => {
+    const apps = [app('baru'), app('interview')];
+    expect(careerStanding('full', 80, apps, undefined, null, 2)).toMatchObject({ quota: 5, used: 2 });
+    expect(careerStanding('project', 60, [], undefined, null, 2).quota).toBe(3);
+  });
+
   it('Project Based: kuota 3/2/1, proyek yang belum selesai ikut terhitung', () => {
     const apps = [app('bergabung', 'project'), app('bergabung', 'project', '2026-12-01T00:00:00Z'), app('baru', 'project'), app('tidak-lolos', 'project')];
     expect(careerStanding('project', 90, apps)).toMatchObject({ track: 'project', quota: 3, used: 2 });
