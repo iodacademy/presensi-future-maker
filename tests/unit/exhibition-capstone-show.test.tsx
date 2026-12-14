@@ -32,6 +32,12 @@ describe('layar Karya Capstone', () => {
     render(<CapstoneShow slides={[slide('b', 'Lumbung POS', false)]} cohorts={[]} kelas="" />);
     expect(screen.getByText('Pindai untuk melihat karya')).toBeTruthy();
   });
+  it('layar Peserta Terbaik memakai judul dan label sendiri', () => {
+    render(<CapstoneShow slides={[slide('a', 'Griya Kenanga')]} cohorts={[]} kelas="" name="Peserta Terbaik" chip="Karya Terbaik" />);
+    expect(screen.getByText('Peserta Terbaik')).toBeTruthy();
+    expect(screen.getByText('Karya Terbaik')).toBeTruthy();
+    expect(screen.queryByText('Capstone Project')).toBeNull();
+  });
   it('tanpa capstone menampilkan pesan kosong', () => {
     render(<CapstoneShow slides={[]} cohorts={[]} kelas="" />);
     expect(screen.getByText('Belum ada karya capstone yang terbit.')).toBeTruthy();

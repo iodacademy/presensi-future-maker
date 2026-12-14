@@ -2,11 +2,8 @@ import React from 'react';
 import { redirect } from 'next/navigation';
 import { getSessionActor, getRoleRedirectPath } from '@/features/auth/session';
 import { getCapstones, getCatalog, getSiteContent } from '@/features/exhibition/read';
-import { bestMedia, homeTesti } from '@/features/exhibition/model';
+import { BEST_WORK_IDS, bestMedia, homeTesti } from '@/features/exhibition/model';
 import HomePage, { type HomeBest, type HomeTesti } from './home-page';
-
-// Capstone pilihan: Zalfaulislam, Afita, Aulia, Aurel, Adinda / Picked capstones: Zalfaulislam, Afita, Aulia, Aurel, Adinda
-const BEST_WORK_IDS = ['c0b5fb7e58e668bd8e6f', '9e1b926498dc05745ff3', '433094caffe4b8e6c84b', '2f7050cc711614a46165', 'aa8c70625951abe95672'];
 
 // Pengguna yang sudah login langsung ke dashboard; pengunjung lain melihat pameran / Signed-in users go straight to their dashboard; other visitors see the exhibition
 export default async function IndexPage() {

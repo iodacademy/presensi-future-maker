@@ -108,6 +108,10 @@ export function safeExternalUrl(u: string): string | null {
   }
 }
 
+// Capstone pemenang, urut sesuai tampilan: Zalfaulislam, Afita, Aulia, Aurel, Adinda. Dipakai beranda dan layar Peserta Terbaik
+// Winning capstones, in display order: Zalfaulislam, Afita, Aulia, Aurel, Adinda. Used by the homepage and the Peserta Terbaik screen
+export const BEST_WORK_IDS = ['c0b5fb7e58e668bd8e6f', '9e1b926498dc05745ff3', '433094caffe4b8e6c84b', '2f7050cc711614a46165', 'aa8c70625951abe95672'];
+
 export interface BestItem { src: string; tag: '' | 'Konten' | 'Proposal' }
 
 /**

@@ -101,7 +101,8 @@ const STYLE = `
  * Keys: left/right arrows move, space pauses, F toggles full screen. Controls
  * and the cursor appear only while the mouse moves.
  */
-export function CapstoneShow({ slides, cohorts, kelas }: { slides: CapstoneSlide[]; cohorts: CohortOption[]; kelas: string }) {
+// `name` dan `chip` diganti oleh layar Peserta Terbaik / `name` and `chip` are swapped by the Peserta Terbaik screen
+export function CapstoneShow({ slides, cohorts, kelas, name = 'Karya Capstone', chip = 'Capstone Project' }: { slides: CapstoneSlide[]; cohorts: CohortOption[]; kelas: string; name?: string; chip?: string }) {
   const router = useRouter();
   const n = slides.length;
   const [cur, setCur] = useState(0);
@@ -202,15 +203,15 @@ export function CapstoneShow({ slides, cohorts, kelas }: { slides: CapstoneSlide
             {/* Halaman ini tanpa menu, jadi logo menjadi jalan kembali ke beranda / This page has no menu, so the logo is the way back home */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <Link href="/" className="cap-logo"><img src="/pameran/logo-plan-indonesia-putih.png" alt="Plan International Indonesia · Beranda" /></Link>
-            <div className="cap-name"><b>Karya Capstone</b><span>{cohorts.find((c) => c.key === kelas)?.label ?? 'Bootcamp Future Innovators 2026'}</span></div>
+            <div className="cap-name"><b>{name}</b><span>{cohorts.find((c) => c.key === kelas)?.label ?? 'Bootcamp Future Innovators 2026'}</span></div>
           </div>
           {n > 0 && <div className="cap-count" aria-live="polite">{String(cur + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</div>}
         </div>
 
         <div className="cap-stage">
           {n === 0 && <div className="cap-empty">Belum ada karya capstone yang terbit.</div>}
-          {prev !== null && slides[prev] && <Slide key={'out-' + slides[prev].id + '-' + run} s={slides[prev]} k={prevK} />}
-          {s && <Slide key={s.id + '-' + cur} s={s} k={k} enter paused={paused} onEnded={advance} />}
+          {prev !== null && slides[prev] && <Slide key={'out-' + slides[prev].id + '-' + run} s={slides[prev]} k={prevK} chip={chip} />}
+          {s && <Slide key={s.id + '-' + cur} s={s} k={k} chip={chip} enter paused={paused} onEnded={advance} />}
         </div>
 
         <div className="cap-foot">
@@ -244,7 +245,7 @@ export function CapstoneShow({ slides, cohorts, kelas }: { slides: CapstoneSlide
   );
 }
 
-function Slide({ s, k, enter, paused, onEnded }: { s: CapstoneSlide; k: number; enter?: boolean; paused?: boolean; onEnded?: () => void }) {
+function Slide({ s, k, chip, enter, paused, onEnded }: { s: CapstoneSlide; k: number; chip: string; enter?: boolean; paused?: boolean; onEnded?: () => void }) {
   const many = s.images.length > 1;
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -275,7 +276,7 @@ function Slide({ s, k, enter, paused, onEnded }: { s: CapstoneSlide; k: number; 
         </div>
       </div>
       <div className="cap-info">
-        <span className="cap-chip">Capstone Project</span>
+        <span className="cap-chip">{chip}</span>
         <span className="cap-coh">{s.cohortLabel}</span>
         <h1 className="cap-title">{s.title}</h1>
         <div className="cap-who">
